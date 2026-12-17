@@ -139,6 +139,12 @@ menu-edit-bidi-switch-text-direction =
     .label = Парақтағы мәтін бағытын ауыстыру
     .accesskey = у
 
+## Edit > Find submenu, only shown on macOS. The macOS menubar doesn't use
+## access keys, so these strings don't have any.
+
+menu-edit-use-selection-for-find =
+    .label = Іздеу үшін таңдалғанды пайдалану
+
 ## View Menu
 
 menu-view =
