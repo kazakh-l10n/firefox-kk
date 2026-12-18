@@ -3,44 +3,44 @@
 # file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
 # The question portion of the following message should have the <strong> and </strong> tags surrounding it.
-default-browser-notification-message = <strong>{ -brand-short-name } өнімін бастапқы браузеріңіз ретінде орнату керек пе?</strong> Интернетті қолдану кезінде жылдам, қауіпсіз және жекелік шолуды алыңыз.
+default-browser-notification-message = <strong>{ -brand-short-name } браузерін әдепкі браузер ретінде орнату керек пе?</strong> Вебті жылдам әрі қауіпсіз шолып, жекелігіңізді қорғаңыз.
 default-browser-notification-button =
-    .label = Бастапқы ретінде орнату
-    .accesskey = с
+    .label = Әдепкі браузер ретінде орнату
+    .accesskey = р
 
 ## These strings are used for the default browser prompt. There are 2 variations
 ## depending on the operating system (Windows vs other). The checkbox label and
 ## secondary button are shared between the variants.
 
-default-browser-prompt-title-pin = { -brand-short-name } өнімін негізгі браузер қылу керек пе?
-default-browser-prompt-message-pin = { -brand-short-name } жақын ұстаңыз — оны өзіңіздің негізгі браузеріңіз етіп, тапсырмалар панеліне бекітіңіз.
-default-browser-prompt-message-pin-msix = { -brand-short-name } жақын ұстаңыз — оны өзіңіздің негізгі браузеріңіз етіп, тапсырмалар панеліне және басты мәзірге бекітіңіз.
-default-browser-prompt-message-pin-mac = { -brand-short-name } жақын ұстаңыз — оны өзіңіздің негізгі браузеріңіз етіп, Dock ішіне бекітіңіз.
+default-browser-prompt-title-pin = { -brand-short-name } браузерін негізгі браузер ретінде орнату керек пе?
+default-browser-prompt-message-pin = { -brand-short-name } браузерін әрдайым қол астында ұстау үшін оны әдепкі браузер етіп орнатып, тапсырмалар панеліне бекітіңіз.
+default-browser-prompt-message-pin-msix = { -brand-short-name } браузерін әрдайым қол астында ұстау үшін оны әдепкі браузер етіп орнатып, тапсырмалар панелі мен «Бастау» мәзіріне бекітіңіз.
+default-browser-prompt-message-pin-mac = { -brand-short-name } браузерін әрдайым қол астында ұстау үшін оны әдепкі браузер етіп орнатып, Dock тақтасына бекітіңіз.
 default-browser-prompt-button-primary-set = Негізгі браузер ретінде орнату
-default-browser-prompt-title-alt = { -brand-short-name } өнімін негізгі браузер қылу керек пе?
-default-browser-prompt-message-alt = Әр шолудағы жылдамдық, қауіпсіздік және жекелікті алыңыз.
-default-browser-prompt-button-primary-alt = Негізгі браузер қылу
-default-browser-prompt-checkbox-not-again-label = Бұл хабарламаны енді көрсетпеу
+default-browser-prompt-title-alt = { -brand-short-name } браузерін әдепкі браузер ретінде орнату керек пе?
+default-browser-prompt-message-alt = Вебті әр жолы жылдам әрі қауіпсіз шолып, жекелігіңізді қорғаңыз.
+default-browser-prompt-button-primary-alt = Әдепкі браузер ретінде орнату
+default-browser-prompt-checkbox-not-again-label = Бұл хабарламаны қайта көрсетпеу
 default-browser-prompt-button-secondary = Қазір емес
 
 ## Strings for a Windows native guidance notification when the user is forced to
 ## use Windows Settings to set the default browser. Instructions differ for
 ## Windows 10 and 11.
 
-default-browser-guidance-notification-title = { -brand-short-name } өнімін негізгі браузер қылып аяқтау
+default-browser-guidance-notification-title = { -brand-short-name } браузерін әдепкі браузер ретінде орнатуды аяқтаңыз
 # Quoted text are keywords to look for in the Windows Settings app.
 default-browser-guidance-notification-body-instruction-win10 =
-    1-қадам: Баптаулар > Үнсіз келісім қолданбаларына өтіңіз
-    2-қадам: “Веб-браузері” дейін төмен айналдырыңыз
-    3-қадам: { -brand-short-name } ерекшелеп, таңдаңыз
+    1-қадам: Параметрлер > Қолданбалар > Әдепкі қолданбалар бөліміне өтіңіз
+    2-қадам: Төмен сырғытып, «Веб-браузер» тармағын табыңыз
+    3-қадам: Ағымдағы браузерді басып, { -brand-short-name } браузерін таңдаңыз
 # Quoted text are keywords to look for in the Windows Settings app.
 default-browser-guidance-notification-body-instruction-win11 =
-    1-қадам: Баптаулар > Үнсіз келісім қолданбаларына өтіңіз
-    2-қадам: { -brand-short-name } үшін “Негізгі қылу” таңдаңыз
-default-browser-guidance-notification-info-page = Маған көрсету
+    1-қадам: Параметрлер > Қолданбалар > Әдепкі қолданбалар бөліміне өтіңіз
+    2-қадам: Тізімнен { -brand-short-name } браузерін таңдап, «Әдепкі ретінде орнату» батырмасын басыңыз
+default-browser-guidance-notification-info-page = Қадамдарды көрсету
 default-browser-guidance-notification-dismiss = Дайын
-default-browser-guidance-notification-v2-title = { -brand-short-name } өнімін негізгі браузер етуді аяқтау
-default-browser-guidance-notification-v2-body = Баптауларда { -brand-short-name } үшін "Негізгі қылу" таңдаңыз.
-default-browser-guidance-notification-v2-title-only = Баптауларда { -brand-short-name } өнімін негізгі браузер етуді аяқтау
-default-browser-guidance-notification-auto-trigger-title = Сілтемелеріңізді { -brand-short-name } арқылы ашыңыз
-default-browser-guidance-notification-auto-trigger-body = Баптауларда { -brand-short-name } өнімін негізгі браузер ретінде орнатыңыз.
+default-browser-guidance-notification-v2-title = { -brand-short-name } браузерін әдепкі браузер ретінде орнатуды аяқтаңыз
+default-browser-guidance-notification-v2-body = Параметрлерден { -brand-short-name } браузері үшін «Әдепкі ретінде орнату» батырмасын басыңыз.
+default-browser-guidance-notification-v2-title-only = Параметрлерде { -brand-short-name } браузерін әдепкі браузер ретінде орнатуды аяқтаңыз
+default-browser-guidance-notification-auto-trigger-title = Сілтемелерді { -brand-short-name } браузерімен ашыңыз
+default-browser-guidance-notification-auto-trigger-body = Параметрлерде { -brand-short-name } браузерін әдепкі браузер ретінде таңдаңыз.
