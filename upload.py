@@ -1,0 +1,126 @@
+"""Upload complete Firefox Kazakh resource files as approved translations in Pontoon."""
+
+import argparse
+from datetime import datetime, timezone
+import json
+import os
+import subprocess
+import sys
+import time
+
+import requests
+from fluent.syntax import FluentParser, ast
+
+from download import LOCALE, PONTOON, PROJECT, ROOT, resource_path
+
+LOG_PATH = ROOT / "pontoon-upload.jsonl"
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args], cwd=ROOT)
+
+
+def read_resource(resource):
+    path = ROOT / "translation" / resource
+    payload = path.read_bytes()
+    if resource.suffix == ".ftl":
+        text = payload.decode("utf-8")
+        for node in FluentParser().parse(text).body:
+            if isinstance(node, ast.Junk):
+                line = text.count("\n", 0, node.span.start) + 1
+                raise ValueError(f"{resource}:{line}: invalid Fluent")
+    return payload
+
+
+def upload(session, resource, payload, log):
+    record = {
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "project": PROJECT,
+        "locale": LOCALE,
+        "resource": resource.as_posix(),
+    }
+    try:
+        response = session.post(
+            f"{PONTOON}/api/v2/upload/translations/",
+            data={"project": PROJECT, "locale": LOCALE, "resource": resource.as_posix()},
+            files={"uploadfile": (resource.name, payload, "text/plain")},
+            timeout=60,
+            allow_redirects=False,
+        )
+        record["http_status"] = response.status_code
+        try:
+            record["response"] = response.json()
+        except ValueError:
+            record["error"] = "Response was not JSON"
+    except requests.RequestException as error:
+        record["error"] = type(error).__name__
+        raise
+    finally:
+        log.write(json.dumps(record, ensure_ascii=False) + "\n")
+        log.flush()
+
+    if response.status_code != 200:
+        detail = f"HTTP {response.status_code}"
+        if response.status_code == 429 and response.headers.get("Retry-After"):
+            detail += f" (Retry-After: {response.headers['Retry-After']})"
+        raise ValueError(f"{resource}: Pontoon returned {detail}")
+    result = record.get("response")
+    if not isinstance(result, dict):
+        raise ValueError(f"{resource}: expected a JSON object from Pontoon")
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("resources", nargs="*", help="Resource paths relative to translation/")
+    parser.add_argument("--base", help="Select browser files changed since this Git revision")
+    parser.add_argument("--limit", type=int, help="Process up to this many resources")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--dry-run", action="store_true", help="List files without uploading")
+    mode.add_argument("--send", action="store_true", help=argparse.SUPPRESS)
+    args = parser.parse_args()
+    if args.limit is not None and args.limit < 1:
+        parser.error("--limit must be at least 1")
+
+    if args.resources:
+        resources = list(dict.fromkeys(
+            resource_path(value.replace("\\", "/").removeprefix("translation/"))
+            for value in args.resources
+        ))
+    elif args.base:
+        baseline = git("rev-parse", "--verify", "--end-of-options", f"{args.base}^{{commit}}").decode().strip()
+        paths = git("diff", "--name-only", "-z", "--diff-filter=AM", "--no-renames",
+                    baseline, "--", "translation/browser/").decode("utf-8").split("\0")
+        resources = [resource_path(name.removeprefix("translation/")) for name in paths if name]
+    else:
+        parser.error("specify a resource path or --base")
+
+    batch = [(resource, read_resource(resource)) for resource in resources[:args.limit]]
+    print(f"{len(batch)} complete resources selected.", flush=True)
+    if args.dry_run or not batch:
+        for resource, payload in batch:
+            print(f"{resource}: {len(payload)} bytes")
+        return 0
+
+    token = os.environ.get("PONTOON_PAT", "").strip()
+    if not token:
+        parser.error("set PONTOON_PAT in this terminal before uploading")
+    issues = False
+    with LOG_PATH.open("a", encoding="utf-8", newline="\n") as log, requests.Session() as session:
+        print(f"Upload log: {LOG_PATH.name}", flush=True)
+        session.headers.update({"Authorization": f"Bearer {token}", "Accept": "application/json"})
+        for index, (resource, payload) in enumerate(batch):
+            if index:
+                time.sleep(2.2)
+            result = upload(session, resource, payload, log)
+            print(f"{resource}: {json.dumps(result)}", flush=True)
+            issues |= bool(result.get("undefined_keys_count"))
+    return int(issues)
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except (OSError, ValueError, subprocess.CalledProcessError, requests.RequestException) as error:
+        print(error, file=sys.stderr)
+        raise SystemExit(1) from None
