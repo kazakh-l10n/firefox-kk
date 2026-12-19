@@ -20,6 +20,10 @@ def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT)
 
 
+def local_resource_path(value):
+    return resource_path(value.replace("\\", "/").removeprefix("translation/"))
+
+
 def read_resource(resource):
     path = ROOT / "translation" / resource
     payload = path.read_bytes()
@@ -54,7 +58,7 @@ def upload(session, resource, payload, log):
             record["error"] = "Response was not JSON"
     except requests.RequestException as error:
         record["error"] = type(error).__name__
-        raise
+        raise ValueError(f"{resource}: upload failed ({record['error']})") from error
     finally:
         log.write(json.dumps(record, ensure_ascii=False) + "\n")
         log.flush()
@@ -74,6 +78,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("resources", nargs="*", help="Resource paths relative to translation/")
     parser.add_argument("--base", help="Select browser files changed since this Git revision")
+    parser.add_argument("--resume-from", metavar="RESOURCE",
+                        help="Start at this resource in the selection, including the resource itself")
     parser.add_argument("--limit", type=int, help="Process up to this many resources")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--dry-run", action="store_true", help="List files without uploading")
@@ -83,17 +89,20 @@ def main():
         parser.error("--limit must be at least 1")
 
     if args.resources:
-        resources = list(dict.fromkeys(
-            resource_path(value.replace("\\", "/").removeprefix("translation/"))
-            for value in args.resources
-        ))
+        resources = list(dict.fromkeys(map(local_resource_path, args.resources)))
     elif args.base:
         baseline = git("rev-parse", "--verify", "--end-of-options", f"{args.base}^{{commit}}").decode().strip()
         paths = git("diff", "--name-only", "-z", "--diff-filter=AM", "--no-renames",
                     baseline, "--", "translation/browser/").decode("utf-8").split("\0")
-        resources = [resource_path(name.removeprefix("translation/")) for name in paths if name]
+        resources = [local_resource_path(name) for name in paths if name]
     else:
         parser.error("specify a resource path or --base")
+
+    if args.resume_from:
+        resource = local_resource_path(args.resume_from)
+        if resource not in resources:
+            parser.error(f"{resource} is not in the selected resources")
+        resources = resources[resources.index(resource):]
 
     batch = [(resource, read_resource(resource)) for resource in resources[:args.limit]]
     print(f"{len(batch)} complete resources selected.", flush=True)

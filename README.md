@@ -31,4 +31,10 @@ Both selection methods upload the complete contents of each selected file. Ponto
 
 The script appends one JSON record per upload attempt to `pontoon-upload.jsonl`, including the resource, UTC timestamp, HTTP status, and Pontoon's JSON response when available. Git ignores the log, and dry runs leave it alone.
 
+If an upload stops, find the failed resource in the terminal output or the log. Reuse the same selection with `--resume-from` to retry that file and continue through the remaining files.
+
+```cmd
+python upload.py --base 0274558 --resume-from browser/browser/tabbrowser.ftl
+```
+
 [REST API and authentication](https://pontoon.mozilla.org/docs/dev/api/) · [Downloading translations](https://pontoon.mozilla.org/docs/localizer/translate/) · [Mozilla’s Firefox English reference](https://github.com/mozilla-l10n/firefox-l10n-source)
