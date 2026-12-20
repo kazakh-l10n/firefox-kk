@@ -14,6 +14,7 @@ from fluent.syntax import FluentParser, ast
 from download import LOCALE, PONTOON, PROJECT, ROOT, resource_path
 
 LOG_PATH = ROOT / "pontoon-upload.jsonl"
+RESPONSE_BODY_LIMIT = 4096
 
 
 def git(*args):
@@ -58,6 +59,20 @@ def upload(session, resource, payload, log, *, revision=None):
             record["response"] = response.json()
         except ValueError:
             record["error"] = "Response was not JSON"
+        if response.status_code != 200 or not isinstance(record.get("response"), dict):
+            body = response.text
+            _, _, token = session.headers.get("Authorization", "").partition(" ")
+            if token:
+                body = body.replace(token, "[REDACTED]")
+            record["response_diagnostics"] = {
+                "headers": {
+                    name: response.headers[name]
+                    for name in ("Content-Type", "X-Request-ID", "X-Correlation-ID", "CF-Ray")
+                    if name in response.headers
+                },
+                "body": body[:RESPONSE_BODY_LIMIT],
+                "body_truncated": len(body) > RESPONSE_BODY_LIMIT,
+            }
     except requests.RequestException as error:
         record["error"] = type(error).__name__
         raise ValueError(f"{resource}: upload failed ({record['error']})") from error
@@ -65,6 +80,8 @@ def upload(session, resource, payload, log, *, revision=None):
         log.write(json.dumps(record, ensure_ascii=False) + "\n")
         log.flush()
 
+    if "response_diagnostics" in record:
+        print(f"{resource}: response {json.dumps(record['response_diagnostics'])}", file=sys.stderr)
     if response.status_code != 200:
         detail = f"HTTP {response.status_code}"
         if response.status_code == 429 and response.headers.get("Retry-After"):
