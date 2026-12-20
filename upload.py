@@ -24,9 +24,9 @@ def local_resource_path(value):
     return resource_path(value.replace("\\", "/").removeprefix("translation/"))
 
 
-def read_resource(resource):
-    path = ROOT / "translation" / resource
-    payload = path.read_bytes()
+def read_resource(resource, revision=None):
+    path = f"translation/{resource.as_posix()}"
+    payload = git("show", f"{revision}:{path}") if revision else (ROOT / path).read_bytes()
     if resource.suffix == ".ftl":
         text = payload.decode("utf-8")
         for node in FluentParser().parse(text).body:
@@ -36,13 +36,15 @@ def read_resource(resource):
     return payload
 
 
-def upload(session, resource, payload, log):
+def upload(session, resource, payload, log, *, revision=None):
     record = {
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "project": PROJECT,
         "locale": LOCALE,
         "resource": resource.as_posix(),
     }
+    if revision:
+        record["commit"] = revision
     try:
         response = session.post(
             f"{PONTOON}/api/v2/upload/translations/",
@@ -77,7 +79,10 @@ def upload(session, resource, payload, log):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("resources", nargs="*", help="Resource paths relative to translation/")
-    parser.add_argument("--base", help="Select browser files changed since this Git revision")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--base", help="Select files under translation/ changed since this Git revision")
+    selection.add_argument("--commit", metavar="REV",
+                           help="Upload the versions of translation files changed by this Git commit")
     parser.add_argument("--resume-from", metavar="RESOURCE",
                         help="Start at this resource in the selection, including the resource itself")
     parser.add_argument("--limit", type=int, help="Process up to this many resources")
@@ -88,15 +93,31 @@ def main():
     if args.limit is not None and args.limit < 1:
         parser.error("--limit must be at least 1")
 
-    if args.resources:
-        resources = list(dict.fromkeys(map(local_resource_path, args.resources)))
+    revision = None
+    named_resources = list(dict.fromkeys(map(local_resource_path, args.resources)))
+    if args.commit:
+        revision = git("rev-parse", "--verify", "--end-of-options",
+                       f"{args.commit}^{{commit}}").decode().strip()
+        _, *parents = git("rev-list", "--parents", "-n", "1", revision).decode().split()
+        comparison = [*parents[:1], revision]
+        paths = git("diff-tree", "--root", "--no-commit-id", "-r", "--name-only", "-z",
+                    "--diff-filter=AM", "--no-renames", *comparison,
+                    "--", "translation/").decode("utf-8").split("\0")
+        resources = [local_resource_path(name) for name in paths if name]
+        if named_resources:
+            missing = [resource.as_posix() for resource in named_resources if resource not in resources]
+            if missing:
+                parser.error("not added or modified by this commit: " + ", ".join(missing))
+            resources = named_resources
+    elif named_resources:
+        resources = named_resources
     elif args.base:
         baseline = git("rev-parse", "--verify", "--end-of-options", f"{args.base}^{{commit}}").decode().strip()
         paths = git("diff", "--name-only", "-z", "--diff-filter=AM", "--no-renames",
-                    baseline, "--", "translation/browser/").decode("utf-8").split("\0")
+                    baseline, "--", "translation/").decode("utf-8").split("\0")
         resources = [local_resource_path(name) for name in paths if name]
     else:
-        parser.error("specify a resource path or --base")
+        parser.error("specify a resource path, --base, or --commit")
 
     if args.resume_from:
         resource = local_resource_path(args.resume_from)
@@ -104,8 +125,9 @@ def main():
             parser.error(f"{resource} is not in the selected resources")
         resources = resources[resources.index(resource):]
 
-    batch = [(resource, read_resource(resource)) for resource in resources[:args.limit]]
-    print(f"{len(batch)} complete resources selected.", flush=True)
+    batch = [(resource, read_resource(resource, revision)) for resource in resources[:args.limit]]
+    origin = f" from commit {revision[:12]}" if revision else ""
+    print(f"{len(batch)} complete resources selected{origin}.", flush=True)
     if args.dry_run or not batch:
         for resource, payload in batch:
             print(f"{resource}: {len(payload)} bytes")
@@ -121,7 +143,7 @@ def main():
         for index, (resource, payload) in enumerate(batch):
             if index:
                 time.sleep(2.2)
-            result = upload(session, resource, payload, log)
+            result = upload(session, resource, payload, log, revision=revision)
             print(f"{resource}: {json.dumps(result)}", flush=True)
             issues |= bool(result.get("undefined_keys_count"))
     return int(issues)

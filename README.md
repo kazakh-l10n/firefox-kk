@@ -16,9 +16,9 @@ python download.py browser/browser/aboutDialog.ftl
 
 The first command downloads every resource listed by Pontoon, including legacy formats. `--ftl-only` selects Fluent resources and `--no-source` skips English. Re-running fills in missing files. Use `--refresh` to replace existing copies. The resource list shows Pontoon’s unreviewed counts. To review existing pending suggestions, use the Unreviewed filter in [Pontoon’s Kazakh Firefox editor](https://pontoon.mozilla.org/kk/firefox/).
 
-## Upload reviewed browser translations
+## Upload reviewed translations
 
-Run in the terminal where `PONTOON_PAT` is set. Pass one or more resource paths to upload those files. To upload every browser file changed since the last Pontoon export, use `--base` with that Git revision. For the current review, the revision is `0274558`.
+Run in the terminal where `PONTOON_PAT` is set. Pass one or more resource paths to upload those files. To select files added or modified anywhere under `translation/`, use `--base` with the Git revision of the last Pontoon export. This includes both Fluent (`.ftl`) and legacy resources such as `.properties` and `.ini`. Add new files to Git so the comparison can see them. For the current review, the baseline is `0274558`.
 
 ```cmd
 python -m pip install -r requirements.txt
@@ -27,7 +27,14 @@ python upload.py --base 0274558 --dry-run
 python upload.py --base 0274558
 ```
 
-Both selection methods upload the complete contents of each selected file. Pontoon requires translator rights and either replaces the current approved translation or approves a matching suggestion. This includes entries that changed in Pontoon after the local export. Each response reports updated entries, unchanged entries, and unknown keys.
+Use `--commit REV` to select translation files added or modified by one commit and upload the versions stored in that commit. Merge commits are compared with their first parent. Include resource paths to upload only those files from the selected commit.
+
+```cmd
+python upload.py --commit 0ab76ce --dry-run
+python upload.py --commit 0ab76ce
+```
+
+The script uploads the complete contents of each selected file. Pontoon requires translator rights and either replaces the current approved translation or approves a matching suggestion. This includes entries that changed in Pontoon after the local export. Each response reports updated entries, unchanged entries, and unknown keys.
 
 The script appends one JSON record per upload attempt to `pontoon-upload.jsonl`, including the resource, UTC timestamp, HTTP status, and Pontoon's JSON response when available. Git ignores the log, and dry runs leave it alone.
 
