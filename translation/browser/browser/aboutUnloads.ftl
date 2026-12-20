@@ -19,8 +19,8 @@ about-unloads-intro =
 about-unloads-learn-more =
     Бұл мүмкіндік пен осы бет туралы көбірек білу үшін
     <a data-l10n-name="doc-link">Беттерді жадыдан түсіру</a> құжаттамасын оқыңыз.
-about-unloads-last-updated2 = Соңғы жаңарту: { DATETIME($date, year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric", hourCycle: "h23") }
-about-unloads-last-updated = Соңғы жаңарту: { DATETIME($date, year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric", hour12: "false") }
+about-unloads-last-updated2 = Соңғы жаңарту: { DATETIME($date, day: "numeric", hour: "numeric", hourCycle: "h23", minute: "numeric", month: "numeric", second: "numeric", year: "numeric") }
+about-unloads-last-updated = Соңғы жаңарту: { DATETIME($date, day: "numeric", hour: "numeric", hour12: "false", minute: "numeric", month: "numeric", second: "numeric", year: "numeric") }
 about-unloads-button-unload = Жадыдан түсіру
     .title = Басымдығы ең жоғары бетті жадыдан түсіру
 about-unloads-no-unloadable-tab = Жадыдан түсіруге болатын беттер жоқ.

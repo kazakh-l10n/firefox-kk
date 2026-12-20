@@ -91,19 +91,16 @@ about-glean-adhoc-explanation2 =
     <code>testGetValue()</code> API пайдалану арқылы
     белгілі бір құрал бөлігінің ағымдағы мәнін анықтауға болады.
 # Do not translate strings between <code> </code> tags.
-about-glean-adhoc-note =
-    Әзірлеуші құралдарының консолінде Glean JS API интерфейсі қолданылады. Rust және C++ API интерфейстерімен салыстырғанда, мұнда метрика санаты мен аты <code>camelCase</code> пішімінде жазылады.
+about-glean-adhoc-note = Әзірлеуші құралдарының консолінде Glean JS API интерфейсі қолданылады. Rust және C++ API интерфейстерімен салыстырғанда, мұнда метрика санаты мен аты <code>camelCase</code> пішімінде жазылады.
 about-glean-profiler-explanation = Барлық жазылған метрикаларды толық көру үшін { -profiler-brand-name } құралын пайдалануға болады. Алдымен сіз <a data-l10n-name="firefox-profiler-link">өнімділік профилін жазып алуыңыз</a> керек. Профиль жазылғаннан кейін <q>Маркерлер диаграммасы</q> бөлімін таңдап, <q>Телеметрия</q> тармағындағы маркерлерді қараңыз.
-about-glean-profiler-explanation-profiler =
-    Өнімділік профилінен қандай метрикалар қашан жиналғанын және олардың нақты мәндерін көруге болады. Мәннің дұрыс әрі тиісті уақытта жиналғанын тексеру үшін курсорды тиісті маркердің үстіне апарыңыз.
+about-glean-profiler-explanation-profiler = Өнімділік профилінен қандай метрикалар қашан жиналғанын және олардың нақты мәндерін көруге болады. Мәннің дұрыс әрі тиісті уақытта жиналғанын тексеру үшін курсорды тиісті маркердің үстіне апарыңыз.
 controls-button-label-verbose = Баптауларды қолданып, пинг жіберу
 about-glean-feedback-settings-only =
     .message = Баптаулар қолданылды!
 about-glean-feedback-settings-and-ping =
     .message = Баптаулар қолданылып, пинг жіберілді!
 about-glean-about-data-header = Деректер туралы
-about-glean-about-data-description =
-    Іздеген деректеріңізге қарай оларды бірнеше түрлі құралмен көре аласыз.
+about-glean-about-data-description = Іздеген деректеріңізге қарай оларды бірнеше түрлі құралмен көре аласыз.
 about-glean-about-data-description-list-intro =
     Әр құралдың нақты қолданылу жолдарын төмендегі
     тізімнен қараңыз:

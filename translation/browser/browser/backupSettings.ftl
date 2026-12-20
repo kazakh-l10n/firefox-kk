@@ -254,11 +254,11 @@ other-backup-files-founds =
 #   $profileName (String) - The name of the profile that was backed up.
 #   $date (Datetime) - The date the backup was created.
 #   $machineName (String) - Name of the machine that the backup was created on.
-backup-file-creation-metadata2 = <b>{ $profileName }</b> профилі { DATETIME($date, year: "numeric", month: "numeric", day: "numeric") } күні { $machineName } құрылғысында жасалған
+backup-file-creation-metadata2 = <b>{ $profileName }</b> профилі { DATETIME($date, day: "numeric", month: "numeric", year: "numeric") } күні { $machineName } құрылғысында жасалған
 # Variables:
 #   $deviceName (String) - The name of the device from which the backup was created.
 #   $date (Number) - The epoch timestamp of the restore.
-backup-restored-profile-name = { $deviceName } құрылғысынан { DATETIME($date, year: "numeric", month: "numeric", day: "numeric") } күні қалпына келтірілген профиль ({ DATETIME($date, hour: "2-digit", minute: "2-digit") })
+backup-restored-profile-name = { $deviceName } құрылғысынан { DATETIME($date, day: "numeric", month: "numeric", year: "numeric") } күні қалпына келтірілген профиль ({ DATETIME($date, hour: "2-digit", minute: "2-digit") })
 backup-file-restore-file-validation-error = Бұл файлды пайдалану мүмкін болмады. Басқа файлды таңдап көріңіз. <a data-l10n-name="restore-problems">Мәселе әлі шешілмеді ме?</a>
 restore-from-backup-filepicker-input =
     .placeholder = Ешбір файл таңдалмады

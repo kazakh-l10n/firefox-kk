@@ -379,8 +379,8 @@ aiwindow-starter-scroll-end =
 # Variables:
 #   $text (String) - The suggestion headline being dismissed
 aiwindow-starter-dismiss =
-    .title = «{ $text }» ұсынысын жасыру
     .aria-label = «{ $text }» ұсынысын жасыру
+    .title = «{ $text }» ұсынысын жасыру
 
 ## Single-page onboarding
 

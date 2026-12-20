@@ -106,17 +106,6 @@ should-restart-title = { -brand-short-name } браузерін қайта іс�
 should-restart-ok = { -brand-short-name } браузерін қазір қайта іске қосу
 cancel-no-restart-button = Бас тарту
 restart-later = Кейін қайта іске қосу
-
-## Extension Control Notifications
-##
-## These strings are used to inform the user
-## about changes made by extensions to browser settings.
-##
-## <img data-l10n-name="icon"/> is going to be replaced by the extension icon.
-##
-## Variables:
-##   $name (string) - Name of the extension
-
 # This string is shown to notify the user that the password manager setting
 # is being controlled by an extension.
 extension-controlling-password-saving = <img data-l10n-name="icon"/> <strong>{ $name }</strong> бұл баптауды басқарады.
@@ -166,6 +155,10 @@ extension-controlling-proxy-config-noicon = <strong>{ $name }</strong> кеңе�
 # This string is shown to notify the user that their DNS over HTTPS settings
 # are being controlled by an extension.
 extension-controlling-doh-noicon = <strong>{ $name }</strong> HTTPS арқылы DNS баптауларын басқарады.
+# This string is shown to notify the user that a setting, such as the password
+# manager, the notifications permission or content blocking, is being
+# controlled by an extension.
+extension-controlling-feature = <strong>{ $name }</strong> бұл баптауды басқарады.
 
 ## Preferences UI Search Results
 

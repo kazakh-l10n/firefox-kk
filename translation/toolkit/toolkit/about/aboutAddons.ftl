@@ -250,8 +250,7 @@ header-back-button =
 
 # Notice to make user aware that the recommendations are personalized.
 discopane-notice-recommendations2 =
-    .message =
-        Кейбір ұсыныстар сізге бейімделген. Олар орнатқан басқа кеңейтулеріңізге, профиль баптауларына және қолдану статистикасына негізделеді.
+    .message = Кейбір ұсыныстар сізге бейімделген. Олар орнатқан басқа кеңейтулеріңізге, профиль баптауларына және қолдану статистикасына негізделеді.
 discopane-notice-learn-more = Көбірек білу
 # Notice for the colorway theme removal
 colorway-removal-notice-message =

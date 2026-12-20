@@ -280,7 +280,7 @@ downloads-error-extension = Кеңейту бұғаттағандықтан, ф�
 # Line breaks in this message are meaningful, and should be maintained.
 downloads-error-generic =
     Белгісіз қатеге байланысты жүктеп алынған файлды сақтау мүмкін емес.
-
+    
     Қайталап көріңіз.
 
 ## Download states, displayed in the status line of each download in the

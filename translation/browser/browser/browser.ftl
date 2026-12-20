@@ -1368,6 +1368,36 @@ toolbar-button-zoom-in-without-shortcut =
     .label = Үлкейту
     .tooltiptext = Үлкейту
 
+## Tooltips of toolbar buttons and menu items that show the keyboard shortcut
+## of their command. They are replaced by the name of the button or menu item
+## while the shortcut is removed, for example in about:keyboard.
+## Variables:
+##   $shortcut (String) - The keyboard shortcut, e.g. "Ctrl+R".
+
+dynamic-shortcut-tooltip-bookmarks-menu = Сіздің бетбелгілерді көрсету ({ $shortcut })
+dynamic-shortcut-tooltip-reload = Ағымдағы бетті жаңарту ({ $shortcut })
+dynamic-shortcut-tooltip-stop = Бұл беттің жүктелуін тоқтату ({ $shortcut })
+dynamic-shortcut-tooltip-downloads = Ағымдағы жүктемелердің орындалуын көрсету ({ $shortcut })
+dynamic-shortcut-tooltip-fullscreen = Терезені толық экранға көрсету ({ $shortcut })
+dynamic-shortcut-tooltip-new-window = Жаңа терезені ашу ({ $shortcut })
+# Also used as the accessible name of the new tab button in the tab strip.
+dynamic-shortcut-tooltip-new-tab = Жаңа бетті ашу ({ $shortcut })
+dynamic-shortcut-tooltip-new-tab-container =
+    Жаңа бетті ашу ({ $shortcut })
+    Жаңа контейнерлік бетті ашу үшін басып ұстаңыз
+# Tooltip of the zoom level button in the address bar.
+dynamic-shortcut-tooltip-urlbar-zoom-reset = Масштабты тастау ({ $shortcut })
+# Tooltip of the zoom reset button in the app menu.
+dynamic-shortcut-tooltip-zoom-reset = Масштабты тастау ({ $shortcut })
+dynamic-shortcut-tooltip-zoom-in = Үлкейту ({ $shortcut })
+dynamic-shortcut-tooltip-zoom-out = Кішірейту ({ $shortcut })
+dynamic-shortcut-tooltip-reader-mode = Оқу режимін іске қосу/сөндіру ({ $shortcut })
+
+## Tooltip of the new tab button when containers are enabled and clicking the
+## button always opens the container menu.
+
+dynamic-shortcut-tooltip-new-tab-always-container = Жаңа бетті ашу үшін контейнерді таңдаңыз
+
 ## Default filenames used when saving a QR code. The file extension (.png)
 ## is added automatically.
 
@@ -1712,29 +1742,29 @@ popup-notification-addon-technical-and-interaction-checkbox =
 #   $popupCount (Number): the number of pop-ups blocked.
 popup-warning-message =
     { $popupCount ->
-         [1] { -brand-short-name } браузері бұл сайтқа қалқымалы терезе ашуға жол бермеді.
-        *[other] { -brand-short-name } браузері бұл сайтқа { $popupCount } қалқымалы терезе ашуға жол бермеді.
+        [1] { -brand-short-name } браузері бұл сайтқа қалқымалы терезе ашуға жол бермеді.
+       *[other] { -brand-short-name } браузері бұл сайтқа { $popupCount } қалқымалы терезе ашуға жол бермеді.
     }
 # Variables:
 #   $popupCount (Number): the number of pop-ups blocked.
 redirect-warning-with-popup-message =
     { $popupCount ->
-         [0] { -brand-short-name } браузері бұл сайтқа басқа бетке қайта бағыттауға жол бермеді.
-         [1] { -brand-short-name } браузері бұл сайтқа қалқымалы терезе ашуға және басқа бетке қайта бағыттауға жол бермеді.
-        *[other] { -brand-short-name } браузері бұл сайтқа { $popupCount } қалқымалы терезе ашуға және басқа бетке қайта бағыттауға жол бермеді.
+        [0] { -brand-short-name } браузері бұл сайтқа басқа бетке қайта бағыттауға жол бермеді.
+        [1] { -brand-short-name } браузері бұл сайтқа қалқымалы терезе ашуға және басқа бетке қайта бағыттауға жол бермеді.
+       *[other] { -brand-short-name } браузері бұл сайтқа { $popupCount } қалқымалы терезе ашуға және басқа бетке қайта бағыттауға жол бермеді.
     }
 # The singular form is left out for English, since the number of blocked pop-ups is always greater than 1.
 # Variables:
 #   $popupCount (Number): the number of pop-ups blocked.
 popup-warning-exceeded-message =
     { $popupCount ->
-        *[other] { -brand-short-name } браузері бұл сайтқа { $popupCount } санынан артық қалқымалы терезе ашуға жол бермеді.
+       *[other] { -brand-short-name } браузері бұл сайтқа { $popupCount } санынан артық қалқымалы терезе ашуға жол бермеді.
     }
 # Variables:
 #   $popupCount (Number): the number of pop-ups blocked.
 popup-warning-exceeded-with-redirect-message =
     { $popupCount ->
-        *[other] { -brand-short-name } браузері бұл сайтқа { $popupCount } санынан артық қалқымалы терезе ашуға және басқа бетке қайта бағыттауға жол бермеді.
+       *[other] { -brand-short-name } браузері бұл сайтқа { $popupCount } санынан артық қалқымалы терезе ашуға және басқа бетке қайта бағыттауға жол бермеді.
     }
 popup-warning-button =
     .label =
