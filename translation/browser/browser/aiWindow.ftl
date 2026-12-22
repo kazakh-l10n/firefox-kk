@@ -589,22 +589,22 @@ smartwindow-tasks-form-name =
 # local currency and price, and products or dishes that are familiar to users
 # in your locale.
 smartwindow-tasks-form-condition =
+    .description = Қандай өзгерісті бақылағыңыз келетінін толық сипаттаңыз.
     .label = Хабарлау шарты
     .placeholder =
         Мысалдар:
         Жаңа JBL Tune 670NC құлаққабы 25 000 теңгеден арзан сатылса (қалпына келтірілгені жарамайды).
         Блогтың басты бетінде бауырсақ рецепті жарияланса.
-    .description = Қандай өзгерісті бақылағыңыз келетінін толық сипаттаңыз.
 # Variables:
 #   $maxPages (number) - The maximum number of webpages that can be monitored
 smartwindow-tasks-form-pages =
-    .label = Бақыланатын беттер
-    .placeholder = https://www.example.com
     .description =
         { $maxPages ->
             [one] Ең көбі { $maxPages } бет қосыңыз.
            *[other] Ең көбі { $maxPages } бет қосыңыз.
         }
+    .label = Бақыланатын беттер
+    .placeholder = https://www.example.com
 smartwindow-tasks-form-frequency-label = Тексеру жиілігі
 smartwindow-tasks-form-time-label = Тексеру уақыты
 smartwindow-tasks-form-day-label = Күн
