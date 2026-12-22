@@ -12,8 +12,8 @@ smart-window-block-description-memories = { -smart-window-brand-name } мүмк�
 # Labs. Custom widgets are small widgets people create from a prompt, for their
 # homepage or sidebar.
 preferences-ai-controls-custom-widgets-group =
-    .label = Өз виджеттеріңіз
     .description = Басты бетке немесе бүйірлік панельге қосатын виджеттер жасаңыз. Жекелігіңізді қорғау үшін Mozilla виджеттеріңізге қол жеткізе алмайды.
+    .label = Өз виджеттеріңіз
 # Badge next to the “Custom widgets” heading in the AI controls section of
 # Settings, marking the feature as a Firefox Labs experiment. “LABS” is the
 # uppercase short form of { -firefoxlabs-brand-name }.

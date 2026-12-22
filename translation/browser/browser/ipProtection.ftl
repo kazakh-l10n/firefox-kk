@@ -187,11 +187,11 @@ ip-protection-auto-on-promo-success =
 ## Auto-on at browser launch in about:settings
 
 ip-protection-site-rules-button-2 =
-    .label = VPN ережелерін басқару
     .description = VPN-ді автоматты түрде қосу немесе сөндіру ережелерін орнатыңыз.
+    .label = VPN ережелерін басқару
 ip-protection-browser-rules-section =
-    .label = Браузер ережелері
     .description = VPN-нің { -brand-short-name } браузерінде қалай жұмыс істейтінін баптаңыз. Алдымен сайттарға арналған ережелер қолданылады.
+    .label = Браузер ережелері
 ip-protection-auto-on-toggle =
     .label = { -brand-short-name } браузерін іске қосқан сайын VPN-ді қосу
 

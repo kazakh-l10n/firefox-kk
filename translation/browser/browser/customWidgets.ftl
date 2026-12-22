@@ -8,20 +8,20 @@ widget-studio-compose-button =
 # Variables:
 #   $name (string) - The name of the widget.
 widget-studio-move-to-homepage-button =
-    .label = Басты бетке жылжыту
     .aria-label = «{ $name }» виджетін басты бетке жылжыту
+    .label = Басты бетке жылжыту
 # Opens the text field to describe changes to the focused widget.
 # Variables:
 #   $name (string) - The name of the widget.
 widget-studio-edit-widget-button =
-    .title = Виджетті түзету
     .aria-label = «{ $name }» виджетін түзету
+    .title = Виджетті түзету
 # Moves a widget off the homepage and shows it in full in the sidebar.
 # Variables:
 #   $name (string) - The name of the widget.
 widget-studio-move-to-sidebar-button =
-    .label = Бүйірлік панельге жылжыту
     .aria-label = «{ $name }» виджетін бүйірлік панельге жылжыту
+    .label = Бүйірлік панельге жылжыту
 
 ## Menu of a widget card in the Custom Widgets sidebar.
 
@@ -74,8 +74,8 @@ widget-studio-sidebar-empty-description = Вебті шолу кезінде қ�
 
 # Text field describing the widget to make.
 widget-composer-input =
-    .placeholder = Виджетті сипаттаңыз
     .aria-label = Виджетті сипаттау
+    .placeholder = Виджетті сипаттаңыз
 # Makes the widget the prompt describes.
 widget-composer-submit-button =
     .title = Виджет жасау
@@ -120,8 +120,8 @@ widget-placeholder-failed =
     .aria-label = Виджетті жасау мүмкін болмады
 # Stops making the widget and reopens its prompt.
 widget-placeholder-cancel-button =
-    .title = Бас тарту
     .aria-label = Бас тарту
+    .title = Бас тарту
 # Sends the failed request for a widget again.
 widget-placeholder-retry-button =
     .label = Қайта көру
@@ -162,8 +162,8 @@ widget-studio-signed-out-message = Виджеттерді жасау немес�
 # Variables:
 #   $name (string) - The name of the widget.
 custom-widgets-notification-created =
-    .title = Виджет дайын
     .body = «{ $name }» виджеті қолдануға дайын.
+    .title = Виджет дайын
 custom-widgets-notification-failed =
-    .title = Виджет жасалмады
     .body = Не болғанын білу үшін «Өз виджеттеріңіз» панелін ашыңыз.
+    .title = Виджет жасалмады

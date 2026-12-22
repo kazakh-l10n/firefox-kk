@@ -630,12 +630,12 @@ newtab-widget-about-description-label = Виджетке берген сипат
 newtab-widget-about-created-label = Жасалған күні
 # Variables:
 #   $date (number) - when the widget was created.
-newtab-widget-about-created-date = { DATETIME($date, month: "short", day: "numeric", year: "numeric") }
+newtab-widget-about-created-date = { DATETIME($date, day: "numeric", month: "short", year: "numeric") }
 # Followed, on a new line, by the widget’s last update date
 newtab-widget-about-updated-label = Жаңартылған күні
 # Variables:
 #   $date (number) - when the widget was last updated.
-newtab-widget-about-updated-date = { DATETIME($date, month: "short", day: "numeric", year: "numeric") }
+newtab-widget-about-updated-date = { DATETIME($date, day: "numeric", month: "short", year: "numeric") }
 newtab-widget-about-ai-note = ЖИ қателесуі мүмкін. Виджетіңіз ойыңыздағыдай жұмыс істейтінін тексеріңіз.
 newtab-widget-about-close-button = Жабу
 
