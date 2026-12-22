@@ -174,6 +174,27 @@ site-rules-inclusion-prompt =
 ipprotection-settings-link =
     .label = Баптаулар
 
+## Auto-on at browser launch in-panel promo
+
+ip-protection-auto-on-promo =
+    .heading = VPN-ді автоматты түрде қосу керек пе?
+    .message = { -brand-short-name } браузерін іске қосқан сайын VPN қосылады.
+ip-protection-auto-on-promo-button = Осы баптауды қолдану
+ip-protection-auto-on-promo-success =
+    .heading = Сақталды. { -brand-short-name } браузерін іске қосқан сайын VPN қосылады
+    .message = Мұны кез келген уақытта баптаулардан өзгерте аласыз.
+
+## Auto-on at browser launch in about:settings
+
+ip-protection-site-rules-button-2 =
+    .label = VPN ережелерін басқару
+    .description = VPN-ді автоматты түрде қосу немесе сөндіру ережелерін орнатыңыз.
+ip-protection-browser-rules-section =
+    .label = Браузер ережелері
+    .description = VPN-нің { -brand-short-name } браузерінде қалай жұмыс істейтінін баптаңыз. Алдымен сайттарға арналған ережелер қолданылады.
+ip-protection-auto-on-toggle =
+    .label = { -brand-short-name } браузерін іске қосқан сайын VPN-ді қосу
+
 ## Auto-on confirmation hint displayed when browser is launched with autostart enabled
 
 ip-protection-auto-on-confirmation-hint = VPN қосулы
