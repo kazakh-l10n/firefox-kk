@@ -543,6 +543,26 @@ identity-description-tls-key-logging-heading = Қосылымыңыздың құ
 identity-description-tls-key-logging-message = Қолданба немесе қызмет осы сайттан келетін шифрленген трафикті көруі мүмкін.
 identity-more-info-link-text =
     .label = Қосымша ақпарат
+# Variables:
+#   $issuer (String) - The name of the certificate authority that verified the site’s certificate.
+identity-verified-by = Сертификатты растаған ұйым: { $issuer }
+# Variables:
+#   $owner (String) - The name of the organization the site’s certificate was issued to.
+identity-ev-content-owner = Сертификат берілген ұйым: { $owner }
+# Variables:
+#   $state (String) - The state or province of the organization the site’s certificate was issued to.
+#   $country (String) - The country of the organization the site’s certificate was issued to.
+identity-state-and-country = { $state }, { $country }
+identity-not-secure-tooltip = Қосылым қауіпсіз емес
+# Variables:
+#   $extensionName (String) - The name of the extension that loaded the page.
+identity-extension-label = Кеңейту ({ $extensionName })
+# Variables:
+#   $extensionName (String) - The name of the extension that loaded the page.
+identity-extension-tooltip = Бетті жүктеген кеңейту: { $extensionName }
+# Displayed in the address bar next to the identity icon on secure internal
+# pages (like about:preferences).
+identity-icon-label-brand = { -brand-shorter-name }
 
 ## Window controls
 
