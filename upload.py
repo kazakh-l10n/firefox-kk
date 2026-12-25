@@ -50,7 +50,7 @@ def upload(session, resource, payload, log, *, revision=None):
         response = session.post(
             f"{PONTOON}/api/v2/upload/translations/",
             data={"project": PROJECT, "locale": LOCALE, "resource": resource.as_posix()},
-            files={"uploadfile": (resource.name, payload, "text/plain")},
+            files={"uploadfile": (resource.name, payload, "application/octet-stream")},
             timeout=60,
             allow_redirects=False,
         )
