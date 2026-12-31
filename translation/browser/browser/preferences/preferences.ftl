@@ -1999,8 +1999,8 @@ notifications-site-remove-button =
 # Variables:
 #   $site (string) - Host of the website, e.g. "example.com".
 notifications-site-locked =
-    .label = { $site }
     .description = Ұйымыңыз басқарады.
+    .label = { $site }
 # Shown under the "Block new requests" checkbox when an enterprise policy
 # controls it, so the checkbox is disabled.
 notifications-block-new-requests-locked = Бұл баптауды ұйымыңыз басқарады.
