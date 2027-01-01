@@ -402,6 +402,8 @@ aiwindow-starter-dismiss =
 smartwindow-onboarding-welcome-subtitle =
     Істеріңізді тындыруға көмектеседі.
     Жоспар құрыңыз, салыстырыңыз, зерттеңіз.
+smartwindow-firstrun-title = Өзіңізге ыңғайлап баптаңыз
+smartwindow-firstrun-subtitle = { -smart-window-brand-name } терезесін қалауыңызша баптаңыз. Бұл таңдауды кейін кез келген уақытта баптаулардан өзгерте аласыз.
 smartwindow-onboarding-title = Өзіңізге ыңғайлап баптаңыз
 smartwindow-onboarding-subtitle = { -smart-window-brand-name } терезесін қалауыңызша баптаңыз. Бұл таңдауды кейін кез келген уақытта баптаулардан өзгерте аласыз.
 smartwindow-onboarding-model-label = ЖИ моделін таңдаңыз
